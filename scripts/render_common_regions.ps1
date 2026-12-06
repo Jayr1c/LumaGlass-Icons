@@ -205,21 +205,24 @@ function Draw-Trigram {
 }
 
 function Draw-MapleLeaf {
-    param([System.Drawing.Graphics]$Graphics, [single]$CenterX, [single]$CenterY, [single]$Scale)
-    # Symmetric 11-point maple leaf silhouette: five points on each side plus the central tip.
-    $shape = @(
-        0,-1, .08,-.61, .25,-.78, .23,-.52, .51,-.66, .43,-.36, .78,-.43,
-        .60,-.11, .95,-.10, .64,.10, .73,.36, .33,.26, .25,.68, .17,.99,
-        -.17,.99, -.25,.68, -.33,.26, -.73,.36, -.64,.10, -.95,-.10,
-        -.60,-.11, -.78,-.43, -.43,-.36, -.51,-.66, -.23,-.52, -.25,-.78,
-        -.08,-.61
-    )
-    $coords = [double[]]::new($shape.Count)
-    for ($i = 0; $i -lt $shape.Count; $i += 2) {
-        $coords[$i] = $CenterX + ($shape[$i] * $Scale)
-        $coords[$i + 1] = $CenterY + ($shape[$i + 1] * $Scale)
+    param([System.Drawing.Graphics]$Graphics, [single]$CenterX, [single]$CenterY, [single]$Scale, [string]$AssetPath)
+    $leaf = [System.Drawing.Bitmap]::FromFile($AssetPath)
+    $targetHeight = 2 * $Scale
+    $targetWidth = $targetHeight * $leaf.Width / $leaf.Height
+    $graphicsState = $Graphics.Save()
+    try {
+        $Graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $Graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+        $dest = [System.Drawing.Rectangle]::new(
+            [int][Math]::Round($CenterX - ($targetWidth / 2)),
+            [int][Math]::Round($CenterY - ($targetHeight / 2)),
+            [int][Math]::Round($targetWidth), [int][Math]::Round($targetHeight)
+        )
+        $Graphics.DrawImage($leaf, $dest)
+    } finally {
+        $Graphics.Restore($graphicsState)
+        $leaf.Dispose()
     }
-    Fill-Polygon $Graphics '#D80621' $coords
 }
 
 function Draw-AshokaChakra {
@@ -424,10 +427,10 @@ function Draw-FlagPattern {
 
             $barWidth = $Width * 0.18
             $barHeight = $Height * 0.030
-            Draw-Trigram $Graphics ($X + ($Width * 0.24)) ($Y + ($Height * 0.27)) '111' $barWidth $barHeight
-            Draw-Trigram $Graphics ($X + ($Width * 0.76)) ($Y + ($Height * 0.27)) '010' $barWidth $barHeight
-            Draw-Trigram $Graphics ($X + ($Width * 0.24)) ($Y + ($Height * 0.73)) '101' $barWidth $barHeight
-            Draw-Trigram $Graphics ($X + ($Width * 0.76)) ($Y + ($Height * 0.73)) '000' $barWidth $barHeight
+            Draw-Trigram $Graphics ($X + ($Width * 0.24)) ($Y + ($Height * 0.27)) '111' $barWidth $barHeight -45
+            Draw-Trigram $Graphics ($X + ($Width * 0.76)) ($Y + ($Height * 0.27)) '010' $barWidth $barHeight 45
+            Draw-Trigram $Graphics ($X + ($Width * 0.24)) ($Y + ($Height * 0.73)) '101' $barWidth $barHeight 45
+            Draw-Trigram $Graphics ($X + ($Width * 0.76)) ($Y + ($Height * 0.73)) '000' $barWidth $barHeight -45
         }
         'United_States' {
             $stripeH = $Height / 13
@@ -475,7 +478,7 @@ function Draw-FlagPattern {
         'Canada' {
             Fill-Rectangle $Graphics '#D80621' $X $Y $Width $Height
             Fill-Rectangle $Graphics '#FFFFFF' ($X + ($Width * 0.25)) $Y ($Width * 0.50) $Height
-            Draw-MapleLeaf $Graphics $midX $midY ($Height * 0.245)
+            Draw-MapleLeaf $Graphics $midX $midY ($Height * 0.245) (Join-Path $PSScriptRoot 'assets\canada_maple_leaf.png')
         }
         'Australia' {
             Fill-Rectangle $Graphics '#012169' $X $Y $Width $Height
@@ -512,12 +515,13 @@ function Draw-FlagPattern {
         }
         'Turkey' {
             Fill-Rectangle $Graphics '#E30A17' $X $Y $Width $Height
-            $crescentX = $X + ($Width * 0.39)
-            $crescentY = $midY
-            $crescentR = $Height * 0.22
-            Fill-Ellipse $Graphics '#FFFFFF' ($crescentX - $crescentR) ($crescentY - $crescentR) (2 * $crescentR) (2 * $crescentR)
-            Fill-Ellipse $Graphics '#E30A17' ($crescentX - ($crescentR * 0.34)) ($crescentY - ($crescentR * 0.85)) (2 * $crescentR) (2 * $crescentR)
-            Draw-FlagStar $Graphics ($X + ($Width * 0.65)) $midY ($Height * 0.085) 0 '#FFFFFF'
+            $crescentX = $X + ($Width * 0.37)
+            $crescentY = $Y + ($Height * 0.60)
+            $crescentOuterR = $Height * 0.40
+            $crescentInnerR = $Height * 0.295
+            Fill-Ellipse $Graphics '#FFFFFF' ($crescentX - $crescentOuterR) ($crescentY - $crescentOuterR) (2 * $crescentOuterR) (2 * $crescentOuterR)
+            Fill-Ellipse $Graphics '#E30A17' ($crescentX + ($Height * 0.16) - $crescentInnerR) ($crescentY - $crescentInnerR) (2 * $crescentInnerR) (2 * $crescentInnerR)
+            Draw-FlagStar $Graphics ($X + ($Width * 0.686)) ($Y + ($Height * 0.625)) ($Height * 0.185) -90 '#FFFFFF'
         }
         'India' {
             Fill-Rectangle $Graphics '#FF9933' $X $Y $Width ($Height / 3)
