@@ -1,26 +1,59 @@
 # LumaGlass
 
-为 Quantumult X 制作清晰、成套的 PNG 图标。
+为 Quantumult X 策略组制作清晰、成套的 PNG 图标。
 
-## 当前图标
+## 图标总览
 
-- [彩色：中国国旗](icons/Color/China.png)
-- [黑白：中国国旗](icons/BlackWhite/China.png)
+### 彩色
 
-常用节点地区已各自生成彩色和黑白 PNG：香港、台湾、日本、新加坡、韩国、美国、英国、德国、法国、荷兰、加拿大、澳大利亚。
+![彩色图标总览](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/previews/Color.png)
 
-- [彩色总览](previews/Color.png)
-- [黑白总览](previews/BlackWhite.png)
+### 黑白
 
-所有图标均为 1024 × 1024 PNG，旗面保持相应国旗比例。中国国旗五星的位置、朝向和尺寸按[国旗制法说明](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html)校准。白色画布和圆角旗面沿用图标集的简洁呈现。
+![黑白图标总览](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/previews/BlackWhite.png)
 
-彩色版保留旗帜的鲜明颜色，并加左上方柔和白光和细窄边缘高光；黑白版使用同一图案的灰度处理。
+## PNG 图片直链
 
-## 风格规则
+`raw.githubusercontent.com` 是 GitHub 提供仓库原始文件内容的域名。打开直链会直接返回 PNG 图片，适合放进 Markdown、网页或支持远程图片地址的配置中。
 
-- 以 Qure 的 `Color` 与 `Dark` 图标组、荷兰旗 PNG 为版式参考：主体简洁、轮廓明确、小尺寸仍容易辨认。
-- 玻璃质感通过轻微反光表达，不使用玻璃球、厚重阴影、装饰性背景或多余光效。
-- 每个图标分别输出到 `icons/Color/` 与 `icons/BlackWhite/`，文件统一使用 PNG。
+示例：中国国旗彩色版：
+
+https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/China.png
+
+在 Markdown 中显示：
+
+![中国国旗](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/China.png)
+
+下表中的链接可直接打开或复制；彩色和黑白图片各有独立直链。
+
+| 地区 | 彩色 PNG | 黑白 PNG |
+| --- | --- | --- |
+| 中国 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/China.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/China.png) |
+| 香港 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Hong_Kong.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Hong_Kong.png) |
+| 台湾 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Taiwan.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Taiwan.png) |
+| 日本 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Japan.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Japan.png) |
+| 新加坡 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Singapore.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Singapore.png) |
+| 韩国 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/South_Korea.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/South_Korea.png) |
+| 美国 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/United_States.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/United_States.png) |
+| 英国 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/United_Kingdom.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/United_Kingdom.png) |
+| 德国 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Germany.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Germany.png) |
+| 法国 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/France.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/France.png) |
+| 荷兰 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Netherlands.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Netherlands.png) |
+| 加拿大 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Canada.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Canada.png) |
+| 澳大利亚 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Australia.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Australia.png) |
+
+## 图标说明
+
+所有图标均为 1024 × 1024 PNG，旗面保持相应国旗比例。中国国旗五星的位置、朝向和尺寸按[国旗制法说明](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html)校准。
+
+彩色版保留旗帜的鲜明颜色，并加左上方柔和白光和细窄边缘高光；黑白版使用同一图案的灰度处理。整体保持轮廓清晰，缩小后仍易辨认。
+
+## 目录
+
+- `icons/Color/`：彩色图标
+- `icons/BlackWhite/`：黑白图标
+- `previews/`：彩色与黑白总览
+- `scripts/`：生成脚本
 
 ## 重新生成
 
