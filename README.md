@@ -41,6 +41,16 @@ https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/China.png
 | 荷兰 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Netherlands.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Netherlands.png) |
 | 加拿大 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Canada.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Canada.png) |
 | 澳大利亚 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Australia.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Australia.png) |
+| 俄罗斯 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Russia.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Russia.png) |
+| 瑞士 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Switzerland.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Switzerland.png) |
+| 意大利 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Italy.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Italy.png) |
+| 西班牙 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Spain.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Spain.png) |
+| 土耳其 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Turkey.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Turkey.png) |
+| 印度 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/India.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/India.png) |
+| 泰国 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Thailand.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Thailand.png) |
+| 印度尼西亚 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Indonesia.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Indonesia.png) |
+| 越南 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Vietnam.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Vietnam.png) |
+| 巴西 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Brazil.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Brazil.png) |
 
 ## 图标说明
 
@@ -58,3 +68,7 @@ https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/China.png
 ## 重新生成
 
 运行 `scripts/render_all.ps1` 可重新导出全部图标和总览图。也可分别运行 `scripts/render_china.ps1`、`scripts/render_common_regions.ps1` 和 `scripts/make_contact_sheets.ps1`。
+
+## 署名
+
+技术实现、图标绘制与生成脚本：Codex（OpenAI）。

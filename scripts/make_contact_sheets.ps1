@@ -5,12 +5,12 @@ param(
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
-$names = @('China','Hong_Kong','Taiwan','Japan','Singapore','South_Korea','United_States','United_Kingdom','Germany','France','Netherlands','Canada','Australia')
+$names = @('China','Hong_Kong','Taiwan','Japan','Singapore','South_Korea','United_States','United_Kingdom','Germany','France','Netherlands','Canada','Australia','Russia','Switzerland','Italy','Spain','Turkey','India','Thailand','Indonesia','Vietnam','Brazil')
 $previewDir = Join-Path $ProjectRoot 'previews'
 New-Item -ItemType Directory -Path $previewDir -Force | Out-Null
 
 foreach ($variant in @('Color', 'BlackWhite')) {
-    $sheet = [System.Drawing.Bitmap]::new(1024, 1080)
+    $sheet = [System.Drawing.Bitmap]::new(1024, 1620)
     $graphics = [System.Drawing.Graphics]::FromImage($sheet)
     $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
     $graphics.Clear([System.Drawing.Color]::FromArgb(245, 246, 248))

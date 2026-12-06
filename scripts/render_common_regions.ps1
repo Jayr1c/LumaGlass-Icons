@@ -65,7 +65,7 @@ function Draw-FlagStar {
     )
 
     $points = [System.Drawing.PointF[]]::new(2 * $PointCount)
-    $inner = $Radius * $(if ($PointCount -eq 7) { 0.46 } else { 0.382 })
+    $inner = $Radius * $(if ($PointCount -eq 7) { (4.0 / 9.0) } else { 0.382 })
     for ($i = 0; $i -lt $points.Length; $i++) {
         $r = if (($i % 2) -eq 0) { $Radius } else { $inner }
         $angle = (-90 + $Rotation + (180 * $i / $PointCount)) * [Math]::PI / 180
@@ -175,27 +175,44 @@ function Draw-Sun {
 }
 
 function Draw-Trigram {
-    param([System.Drawing.Graphics]$Graphics, [single]$CenterX, [single]$CenterY, [string]$Pattern, [single]$BarWidth, [single]$BarHeight)
-    $gap = $BarHeight * 0.72
-    for ($i = 0; $i -lt 3; $i++) {
-        $yy = $CenterY + (($i - 1) * ($BarHeight + $gap))
-        if ($Pattern[$i] -eq '1') {
-            Fill-Rectangle $Graphics '#111111' ($CenterX - ($BarWidth / 2)) ($yy - ($BarHeight / 2)) $BarWidth $BarHeight
-        } else {
-            $segment = ($BarWidth - ($BarHeight * 1.15)) / 2
-            Fill-Rectangle $Graphics '#111111' ($CenterX - ($BarWidth / 2)) ($yy - ($BarHeight / 2)) $segment $BarHeight
-            Fill-Rectangle $Graphics '#111111' ($CenterX + ($BarHeight * 0.575)) ($yy - ($BarHeight / 2)) $segment $BarHeight
+    param(
+        [System.Drawing.Graphics]$Graphics,
+        [single]$CenterX,
+        [single]$CenterY,
+        [string]$Pattern,
+        [single]$BarWidth,
+        [single]$BarHeight,
+        [single]$Rotation = -45
+    )
+    $gap = $BarHeight * 0.52
+    $graphicsState = $Graphics.Save()
+    try {
+        $Graphics.TranslateTransform($CenterX, $CenterY)
+        $Graphics.RotateTransform($Rotation)
+        for ($i = 0; $i -lt 3; $i++) {
+            $yy = (($i - 1) * ($BarHeight + $gap))
+            if ($Pattern[$i] -eq '1') {
+                Fill-Rectangle $Graphics '#111111' (-$BarWidth / 2) ($yy - ($BarHeight / 2)) $BarWidth $BarHeight
+            } else {
+                $segment = ($BarWidth - ($BarHeight * 1.15)) / 2
+                Fill-Rectangle $Graphics '#111111' (-$BarWidth / 2) ($yy - ($BarHeight / 2)) $segment $BarHeight
+                Fill-Rectangle $Graphics '#111111' ($BarHeight * 0.575) ($yy - ($BarHeight / 2)) $segment $BarHeight
+            }
         }
+    } finally {
+        $Graphics.Restore($graphicsState)
     }
 }
 
 function Draw-MapleLeaf {
     param([System.Drawing.Graphics]$Graphics, [single]$CenterX, [single]$CenterY, [single]$Scale)
+    # Symmetric 11-point maple leaf silhouette: five points on each side plus the central tip.
     $shape = @(
-        0,-1, .15,-.50, .36,-.73, .40,-.30, .76,-.43, .56,-.05, .94,.02,
-        .57,.20, .65,.52, .25,.38, .20,.84, 0,.67, -.20,.84, -.25,.38,
-        -.65,.52, -.57,.20, -.94,.02, -.56,-.05, -.76,-.43, -.40,-.30,
-        -.36,-.73, -.15,-.50
+        0,-1, .08,-.61, .25,-.78, .23,-.52, .51,-.66, .43,-.36, .78,-.43,
+        .60,-.11, .95,-.10, .64,.10, .73,.36, .33,.26, .25,.68, .17,.99,
+        -.17,.99, -.25,.68, -.33,.26, -.73,.36, -.64,.10, -.95,-.10,
+        -.60,-.11, -.78,-.43, -.43,-.36, -.51,-.66, -.23,-.52, -.25,-.78,
+        -.08,-.61
     )
     $coords = [double[]]::new($shape.Count)
     for ($i = 0; $i -lt $shape.Count; $i += 2) {
@@ -203,12 +220,131 @@ function Draw-MapleLeaf {
         $coords[$i + 1] = $CenterY + ($shape[$i + 1] * $Scale)
     }
     Fill-Polygon $Graphics '#D80621' $coords
-    Fill-Polygon $Graphics '#D80621' @(
-        ($CenterX - ($Scale * 0.07)), ($CenterY + ($Scale * 0.50)),
-        ($CenterX + ($Scale * 0.07)), ($CenterY + ($Scale * 0.50)),
-        ($CenterX + ($Scale * 0.11)), ($CenterY + ($Scale * 1.05)),
-        ($CenterX - ($Scale * 0.11)), ($CenterY + ($Scale * 1.05))
+}
+
+function Draw-AshokaChakra {
+    param([System.Drawing.Graphics]$Graphics, [single]$CenterX, [single]$CenterY, [single]$Radius)
+    $navy = '#000080'
+    $spokePen = [System.Drawing.Pen]::new((Get-Color $navy), [Math]::Max(2.0, ($Radius * 0.035)))
+    $rimPen = [System.Drawing.Pen]::new((Get-Color $navy), [Math]::Max(3.0, ($Radius * 0.055)))
+    for ($i = 0; $i -lt 24; $i++) {
+        $angle = (-90 + ($i * 15)) * [Math]::PI / 180
+        $inner = $Radius * 0.12
+        $outer = $Radius * 0.91
+        $Graphics.DrawLine($spokePen,
+            ($CenterX + ([Math]::Cos($angle) * $inner)), ($CenterY + ([Math]::Sin($angle) * $inner)),
+            ($CenterX + ([Math]::Cos($angle) * $outer)), ($CenterY + ([Math]::Sin($angle) * $outer)))
+    }
+    $Graphics.DrawEllipse($rimPen, ($CenterX - $Radius), ($CenterY - $Radius), (2 * $Radius), (2 * $Radius))
+    Fill-Ellipse $Graphics $navy ($CenterX - ($Radius * 0.11)) ($CenterY - ($Radius * 0.11)) ($Radius * 0.22) ($Radius * 0.22)
+    $spokePen.Dispose(); $rimPen.Dispose()
+}
+
+function Draw-SpainShield {
+    param([System.Drawing.Graphics]$Graphics, [single]$CenterX, [single]$CenterY, [single]$ShieldHeight)
+    $shieldWidth = $ShieldHeight * 0.72
+    $x = $CenterX - ($shieldWidth / 2)
+    $y = $CenterY - ($ShieldHeight * 0.50)
+    $path = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    $path.StartFigure()
+    $path.AddLine($x, $y, ($x + $shieldWidth), $y)
+    $path.AddLine(($x + $shieldWidth), $y, ($x + $shieldWidth), ($y + ($ShieldHeight * 0.58)))
+    $path.AddBezier(($x + $shieldWidth), ($y + ($ShieldHeight * 0.58)),
+        ($x + ($shieldWidth * 0.91)), ($y + ($ShieldHeight * 0.82)),
+        ($x + ($shieldWidth * 0.64)), ($y + ($ShieldHeight * 0.97)),
+        ($x + ($shieldWidth * 0.50)), ($y + $ShieldHeight))
+    $path.AddBezier(($x + ($shieldWidth * 0.50)), ($y + $ShieldHeight),
+        ($x + ($shieldWidth * 0.36)), ($y + ($ShieldHeight * 0.97)),
+        ($x + ($shieldWidth * 0.09)), ($y + ($ShieldHeight * 0.82)),
+        $x, ($y + ($ShieldHeight * 0.58)))
+    $path.AddLine($x, ($y + ($ShieldHeight * 0.58)), $x, $y)
+    $path.CloseFigure()
+
+    $shieldClipState = $Graphics.Save()
+    $Graphics.SetClip($path)
+    Fill-Rectangle $Graphics '#F1BF00' $x $y ($shieldWidth / 2) ($ShieldHeight / 2)
+    Fill-Rectangle $Graphics '#F1BF00' ($x + ($shieldWidth / 2)) $y ($shieldWidth / 2) ($ShieldHeight / 2)
+    Fill-Rectangle $Graphics '#F1BF00' $x ($y + ($ShieldHeight / 2)) ($shieldWidth / 2) ($ShieldHeight / 2)
+    Fill-Rectangle $Graphics '#F1BF00' ($x + ($shieldWidth / 2)) ($y + ($ShieldHeight / 2)) ($shieldWidth / 2) ($ShieldHeight / 2)
+    Fill-Rectangle $Graphics '#AA151B' $x $y ($shieldWidth / 2) ($ShieldHeight / 2)
+    Fill-Rectangle $Graphics '#F5E6C8' ($x + ($shieldWidth / 2)) $y ($shieldWidth / 2) ($ShieldHeight / 2)
+    Fill-Rectangle $Graphics '#F5E6C8' $x ($y + ($ShieldHeight / 2)) ($shieldWidth / 2) ($ShieldHeight / 2)
+    Fill-Rectangle $Graphics '#AA151B' ($x + ($shieldWidth / 2)) ($y + ($ShieldHeight / 2)) ($shieldWidth / 2) ($ShieldHeight / 2)
+    $Graphics.Restore($shieldClipState)
+
+    $dividerPen = [System.Drawing.Pen]::new((Get-Color '#6B1720'), [Math]::Max(2.0, ($ShieldHeight * 0.018)))
+    $Graphics.DrawLine($dividerPen, ($x + ($shieldWidth / 2)), $y, ($x + ($shieldWidth / 2)), ($y + ($ShieldHeight * 0.76)))
+    $Graphics.DrawLine($dividerPen, $x, ($y + ($ShieldHeight / 2)), ($x + $shieldWidth), ($y + ($ShieldHeight / 2)))
+    $dividerPen.Dispose()
+
+    # Simplified castle, stripes and chain keep the coat of arms readable at icon size.
+    $gold = '#F1BF00'
+    Fill-Rectangle $Graphics $gold ($x + ($shieldWidth * 0.10)) ($y + ($ShieldHeight * 0.15)) ($shieldWidth * 0.30) ($ShieldHeight * 0.22)
+    Fill-Rectangle $Graphics $gold ($x + ($shieldWidth * 0.08)) ($y + ($ShieldHeight * 0.12)) ($shieldWidth * 0.08) ($ShieldHeight * 0.10)
+    Fill-Rectangle $Graphics $gold ($x + ($shieldWidth * 0.21)) ($y + ($ShieldHeight * 0.12)) ($shieldWidth * 0.08) ($ShieldHeight * 0.10)
+    for ($i = 0; $i -lt 3; $i++) {
+        Fill-Rectangle $Graphics '#AA151B' ($x + ($shieldWidth * (0.08 + ($i * 0.10)))) ($y + ($ShieldHeight * 0.60)) ($shieldWidth * 0.045) ($ShieldHeight * 0.25)
+    }
+    for ($i = 0; $i -lt 4; $i++) {
+        Fill-Ellipse $Graphics $gold ($x + ($shieldWidth * (0.60 + (($i % 2) * 0.14)))) ($y + ($ShieldHeight * (0.61 + ([Math]::Floor($i / 2) * 0.14)))) ($ShieldHeight * 0.065) ($ShieldHeight * 0.065)
+    }
+    $outlinePen = [System.Drawing.Pen]::new((Get-Color $gold), [Math]::Max(4.0, ($ShieldHeight * 0.045)))
+    $Graphics.DrawPath($outlinePen, $path)
+    $outlinePen.Dispose()
+    Fill-Rectangle $Graphics $gold ($CenterX - ($shieldWidth * 0.28)) ($y - ($ShieldHeight * 0.08)) ($shieldWidth * 0.56) ($ShieldHeight * 0.07)
+    Fill-Polygon $Graphics $gold @(
+        ($CenterX - ($shieldWidth * 0.24)), ($y - ($ShieldHeight * 0.08)),
+        ($CenterX - ($shieldWidth * 0.18)), ($y - ($ShieldHeight * 0.16)),
+        ($CenterX - ($shieldWidth * 0.07)), ($y - ($ShieldHeight * 0.08)),
+        $CenterX, ($y - ($ShieldHeight * 0.18)),
+        ($CenterX + ($shieldWidth * 0.08)), ($y - ($ShieldHeight * 0.08)),
+        ($CenterX + ($shieldWidth * 0.20)), ($y - ($ShieldHeight * 0.15)),
+        ($CenterX + ($shieldWidth * 0.25)), ($y - ($ShieldHeight * 0.08))
     )
+    $path.Dispose()
+}
+
+function Draw-BrazilFlag {
+    param([System.Drawing.Graphics]$Graphics, [single]$X, [single]$Y, [single]$Width, [single]$Height)
+    Fill-Rectangle $Graphics '#009739' $X $Y $Width $Height
+    Fill-Polygon $Graphics '#FFDF00' @(
+        ($X + ($Width * 0.50)), ($Y + ($Height * 0.12)),
+        ($X + ($Width * 0.90)), ($Y + ($Height * 0.50)),
+        ($X + ($Width * 0.50)), ($Y + ($Height * 0.88)),
+        ($X + ($Width * 0.10)), ($Y + ($Height * 0.50))
+    )
+    $cx = $X + ($Width / 2)
+    $cy = $Y + ($Height / 2)
+    $radius = $Height * 0.255
+    Fill-Ellipse $Graphics '#002776' ($cx - $radius) ($cy - $radius) (2 * $radius) (2 * $radius)
+    $circlePath = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    $circlePath.AddEllipse(($cx - $radius), ($cy - $radius), (2 * $radius), (2 * $radius))
+    $circleClipState = $Graphics.Save()
+    $Graphics.SetClip($circlePath)
+    $band = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    $band.AddBezier(($cx - $radius), ($cy + ($radius * 0.22)),
+        ($cx - ($radius * 0.40)), ($cy + ($radius * 0.16)),
+        ($cx + ($radius * 0.42)), ($cy - ($radius * 0.42)),
+        ($cx + $radius), ($cy - ($radius * 0.22)))
+    $bandPen = [System.Drawing.Pen]::new([System.Drawing.Color]::White, ($Height * 0.072))
+    $bandPen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+    $starPoints = @(
+        @(-0.66,-0.08,0.026), @(-0.54,-0.47,0.027), @(-0.38,-0.69,0.026),
+        @(-0.12,-0.77,0.030), @(0.16,-0.70,0.027), @(0.42,-0.56,0.027),
+        @(0.63,-0.36,0.026), @(0.78,-0.04,0.027), @(0.61,0.19,0.024),
+        @(0.77,0.44,0.027), @(0.50,0.58,0.028), @(0.29,0.78,0.027),
+        @(-0.04,0.70,0.030), @(-0.32,0.62,0.026), @(-0.59,0.46,0.027),
+        @(-0.76,0.21,0.026), @(-0.43,0.11,0.024), @(-0.18,0.32,0.025),
+        @(0.08,0.42,0.026), @(0.38,0.36,0.024), @(0.47,0.08,0.024),
+        @(0.20,-0.12,0.025), @(-0.06,-0.32,0.026), @(-0.34,-0.28,0.024),
+        @(-0.17,-0.52,0.024), @(0.10,-0.43,0.024), @(0.35,-0.24,0.024)
+    )
+    foreach ($star in $starPoints) {
+        Draw-FlagStar $Graphics ($cx + ($radius * $star[0])) ($cy + ($radius * $star[1])) ($radius * $star[2]) 0 '#FFFFFF'
+    }
+    $Graphics.DrawPath($bandPen, $band)
+    $Graphics.Restore($circleClipState)
+    $circlePath.Dispose(); $band.Dispose(); $bandPen.Dispose()
 }
 
 function Add-GlassSheen {
@@ -286,10 +422,10 @@ function Draw-FlagPattern {
             $redBrush.Dispose()
             $redPath.Dispose()
 
-            $barWidth = $Width * 0.135
-            $barHeight = $Height * 0.020
+            $barWidth = $Width * 0.18
+            $barHeight = $Height * 0.030
             Draw-Trigram $Graphics ($X + ($Width * 0.24)) ($Y + ($Height * 0.27)) '111' $barWidth $barHeight
-            Draw-Trigram $Graphics ($X + ($Width * 0.76)) ($Y + ($Height * 0.27)) '101' $barWidth $barHeight
+            Draw-Trigram $Graphics ($X + ($Width * 0.76)) ($Y + ($Height * 0.27)) '010' $barWidth $barHeight
             Draw-Trigram $Graphics ($X + ($Width * 0.24)) ($Y + ($Height * 0.73)) '101' $barWidth $barHeight
             Draw-Trigram $Graphics ($X + ($Width * 0.76)) ($Y + ($Height * 0.73)) '000' $barWidth $barHeight
         }
@@ -303,12 +439,16 @@ function Draw-FlagPattern {
             $cantonH = $stripeH * 7
             Fill-Rectangle $Graphics '#0A3161' $X $Y $cantonW $cantonH
             $rows = @(6,5,6,5,6,5,6,5,6)
-            $starR = $stripeH * 0.27
+            $starR = $stripeH * 0.39
+            $starPitch = $cantonW / 6
             for ($row = 0; $row -lt $rows.Count; $row++) {
                 $count = $rows[$row]
-                $stepX = $cantonW / $count
                 for ($col = 0; $col -lt $count; $col++) {
-                    $starX = $X + (($col + 0.5) * $stepX)
+                    $starX = if ($count -eq 6) {
+                        $X + (($col + 0.5) * $starPitch)
+                    } else {
+                        $X + (($col + 1.0) * $starPitch)
+                    }
                     $starY = $Y + (($row + 0.5) * ($cantonH / 9))
                     Draw-FlagStar $Graphics $starX $starY $starR 0 '#FFFFFF'
                 }
@@ -335,17 +475,74 @@ function Draw-FlagPattern {
         'Canada' {
             Fill-Rectangle $Graphics '#D80621' $X $Y $Width $Height
             Fill-Rectangle $Graphics '#FFFFFF' ($X + ($Width * 0.25)) $Y ($Width * 0.50) $Height
-            Draw-MapleLeaf $Graphics $midX $midY ($Height * 0.28)
+            Draw-MapleLeaf $Graphics $midX $midY ($Height * 0.245)
         }
         'Australia' {
             Fill-Rectangle $Graphics '#012169' $X $Y $Width $Height
             Draw-UnionJack $Graphics $X $Y ($Width * 0.50) ($Height * 0.50)
-            Draw-FlagStar $Graphics ($X + ($Width * 0.25)) ($Y + ($Height * 0.74)) ($Height * 0.075) 0 '#FFFFFF' 7
-            Draw-FlagStar $Graphics ($X + ($Width * 0.73)) ($Y + ($Height * 0.20)) ($Height * 0.050) 0 '#FFFFFF'
-            Draw-FlagStar $Graphics ($X + ($Width * 0.86)) ($Y + ($Height * 0.43)) ($Height * 0.045) 0 '#FFFFFF'
-            Draw-FlagStar $Graphics ($X + ($Width * 0.72)) ($Y + ($Height * 0.65)) ($Height * 0.045) 0 '#FFFFFF'
-            Draw-FlagStar $Graphics ($X + ($Width * 0.62)) ($Y + ($Height * 0.45)) ($Height * 0.040) 0 '#FFFFFF'
-            Draw-FlagStar $Graphics ($X + ($Width * 0.93)) ($Y + ($Height * 0.79)) ($Height * 0.030) 0 '#FFFFFF'
+            Draw-FlagStar $Graphics ($X + ($Width * 0.25)) ($Y + ($Height * 0.75)) ($Height * 0.15) 0 '#FFFFFF' 7
+            Draw-FlagStar $Graphics ($X + ($Width * 0.75)) ($Y + ($Height * (5.0 / 6.0))) ($Height / 14) 0 '#FFFFFF' 7
+            Draw-FlagStar $Graphics ($X + ($Width * 0.625)) ($Y + ($Height * 0.4375)) ($Height / 14) 0 '#FFFFFF' 7
+            Draw-FlagStar $Graphics ($X + ($Width * 0.75)) ($Y + ($Height / 6)) ($Height / 14) 0 '#FFFFFF' 7
+            Draw-FlagStar $Graphics ($X + ($Width * (31.0 / 36.0))) ($Y + ($Height * (89.0 / 240.0))) ($Height / 14) 0 '#FFFFFF' 7
+            Draw-FlagStar $Graphics ($X + ($Width * 0.80)) ($Y + ($Height * (13.0 / 24.0))) ($Height / 24) 0 '#FFFFFF'
+        }
+        'Russia' {
+            Fill-Rectangle $Graphics '#FFFFFF' $X $Y $Width ($Height / 3)
+            Fill-Rectangle $Graphics '#0039A6' $X ($Y + ($Height / 3)) $Width ($Height / 3)
+            Fill-Rectangle $Graphics '#D52B1E' $X ($Y + (2 * $Height / 3)) $Width ($Height / 3)
+        }
+        'Switzerland' {
+            Fill-Rectangle $Graphics '#D52B1E' $X $Y $Width $Height
+            $arm = $Height * 0.36
+            $bar = $Height * 0.12
+            Fill-Rectangle $Graphics '#FFFFFF' ($midX - ($bar / 2)) ($midY - ($arm / 2)) $bar $arm
+            Fill-Rectangle $Graphics '#FFFFFF' ($midX - ($arm / 2)) ($midY - ($bar / 2)) $arm $bar
+        }
+        'Italy' {
+            Fill-Rectangle $Graphics '#009246' $X $Y ($Width / 3) $Height
+            Fill-Rectangle $Graphics '#FFFFFF' ($X + ($Width / 3)) $Y ($Width / 3) $Height
+            Fill-Rectangle $Graphics '#CE2B37' ($X + (2 * $Width / 3)) $Y ($Width / 3) $Height
+        }
+        'Spain' {
+            Fill-Rectangle $Graphics '#AA151B' $X $Y $Width ($Height * 0.25)
+            Fill-Rectangle $Graphics '#F1BF00' $X ($Y + ($Height * 0.25)) $Width ($Height * 0.50)
+            Fill-Rectangle $Graphics '#AA151B' $X ($Y + ($Height * 0.75)) $Width ($Height * 0.25)
+            Draw-SpainShield $Graphics ($X + ($Width / 3)) $midY ($Height * 0.36)
+        }
+        'Turkey' {
+            Fill-Rectangle $Graphics '#E30A17' $X $Y $Width $Height
+            $crescentX = $X + ($Width * 0.39)
+            $crescentY = $midY
+            $crescentR = $Height * 0.22
+            Fill-Ellipse $Graphics '#FFFFFF' ($crescentX - $crescentR) ($crescentY - $crescentR) (2 * $crescentR) (2 * $crescentR)
+            Fill-Ellipse $Graphics '#E30A17' ($crescentX - ($crescentR * 0.34)) ($crescentY - ($crescentR * 0.85)) (2 * $crescentR) (2 * $crescentR)
+            Draw-FlagStar $Graphics ($X + ($Width * 0.65)) $midY ($Height * 0.085) 0 '#FFFFFF'
+        }
+        'India' {
+            Fill-Rectangle $Graphics '#FF9933' $X $Y $Width ($Height / 3)
+            Fill-Rectangle $Graphics '#FFFFFF' $X ($Y + ($Height / 3)) $Width ($Height / 3)
+            Fill-Rectangle $Graphics '#138808' $X ($Y + (2 * $Height / 3)) $Width ($Height / 3)
+            Draw-AshokaChakra $Graphics $midX $midY ($Height / 6)
+        }
+        'Thailand' {
+            $unit = $Height / 6
+            Fill-Rectangle $Graphics '#A51931' $X $Y $Width $unit
+            Fill-Rectangle $Graphics '#FFFFFF' $X ($Y + $unit) $Width $unit
+            Fill-Rectangle $Graphics '#2D2A4A' $X ($Y + (2 * $unit)) $Width (2 * $unit)
+            Fill-Rectangle $Graphics '#FFFFFF' $X ($Y + (4 * $unit)) $Width $unit
+            Fill-Rectangle $Graphics '#A51931' $X ($Y + (5 * $unit)) $Width $unit
+        }
+        'Indonesia' {
+            Fill-Rectangle $Graphics '#CE1126' $X $Y $Width ($Height / 2)
+            Fill-Rectangle $Graphics '#FFFFFF' $X ($Y + ($Height / 2)) $Width ($Height / 2)
+        }
+        'Vietnam' {
+            Fill-Rectangle $Graphics '#DA251D' $X $Y $Width $Height
+            Draw-FlagStar $Graphics $midX $midY ($Height * 0.24) 0 '#FFDE00'
+        }
+        'Brazil' {
+            Draw-BrazilFlag $Graphics $X $Y $Width $Height
         }
         default { throw "Unsupported region: $Name" }
     }
@@ -418,6 +615,16 @@ $regions = [ordered]@{
     Netherlands = 1.5
     Canada = 2.0
     Australia = 2.0
+    Russia = 1.5
+    Switzerland = 1.0
+    Italy = 1.5
+    Spain = 1.5
+    Turkey = 1.5
+    India = 1.5
+    Thailand = 1.5
+    Indonesia = 1.5
+    Vietnam = 1.5
+    Brazil = 1.428571
 }
 
 foreach ($entry in $regions.GetEnumerator()) {
