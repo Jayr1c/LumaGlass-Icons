@@ -61,11 +61,13 @@ function Draw-FlagStar {
         [single]$Radius,
         [single]$Rotation = 0,
         [string]$Hex = '#FFFFFF',
-        [int]$PointCount = 5
+        [int]$PointCount = 5,
+        [single]$InnerRatio = 0
     )
 
     $points = [System.Drawing.PointF[]]::new(2 * $PointCount)
-    $inner = $Radius * $(if ($PointCount -eq 7) { (4.0 / 9.0) } else { 0.382 })
+    $resolvedInnerRatio = if ($InnerRatio -gt 0) { $InnerRatio } elseif ($PointCount -eq 14) { 0.84 } elseif ($PointCount -eq 7) { (4.0 / 9.0) } else { 0.382 }
+    $inner = $Radius * $resolvedInnerRatio
     for ($i = 0; $i -lt $points.Length; $i++) {
         $r = if (($i % 2) -eq 0) { $Radius } else { $inner }
         $angle = (-90 + $Rotation + (180 * $i / $PointCount)) * [Math]::PI / 180
@@ -155,6 +157,117 @@ function Get-HongKongPetalPoint {
         ($CenterX + ($Dx * $V) + ($Px * $U)),
         ($CenterY + ($Dy * $V) + ($Py * $U))
     )
+}
+
+function Draw-MacaoFlag {
+    param([System.Drawing.Graphics]$Graphics, [single]$X, [single]$Y, [single]$Width, [single]$Height)
+
+    Fill-Rectangle $Graphics '#00785E' $X $Y $Width $Height
+    $cx = $X + ($Width / 2)
+    $gold = '#FFDE00'
+
+    # Five gold stars in a shallow arc, with the large star above the lotus.
+    Draw-FlagStar $Graphics $cx ($Y + ($Height * 0.255)) ($Height * 0.065) 0 $gold
+    Draw-FlagStar $Graphics ($X + ($Width * 0.435)) ($Y + ($Height * 0.305)) ($Height * 0.045) -45 $gold
+    Draw-FlagStar $Graphics ($X + ($Width * 0.565)) ($Y + ($Height * 0.305)) ($Height * 0.045) 45 $gold
+    Draw-FlagStar $Graphics ($X + ($Width * 0.365)) ($Y + ($Height * 0.385)) ($Height * 0.040) -62 $gold
+    Draw-FlagStar $Graphics ($X + ($Width * 0.635)) ($Y + ($Height * 0.385)) ($Height * 0.040) 62 $gold
+
+    # Three white lotus petals.
+    $whiteBrush = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::White)
+    $baseY = $Y + ($Height * 0.615)
+    $topY = $Y + ($Height * 0.405)
+    $flower = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    $flower.StartFigure()
+    $flower.AddBezier(($cx - ($Width * 0.070)), $baseY,
+        ($cx - ($Width * 0.095)), ($Y + ($Height * 0.535)),
+        ($cx - ($Width * 0.047)), ($Y + ($Height * 0.425)),
+        $cx, $topY)
+    $flower.AddBezier($cx, $topY,
+        ($cx + ($Width * 0.047)), ($Y + ($Height * 0.425)),
+        ($cx + ($Width * 0.095)), ($Y + ($Height * 0.535)),
+        ($cx + ($Width * 0.070)), $baseY)
+    $flower.AddBezier(($cx + ($Width * 0.070)), $baseY,
+        ($cx + ($Width * 0.025)), ($Y + ($Height * 0.638)),
+        ($cx - ($Width * 0.025)), ($Y + ($Height * 0.638)),
+        ($cx - ($Width * 0.070)), $baseY)
+    $flower.CloseFigure()
+    $Graphics.FillPath($whiteBrush, $flower)
+    $flower.Dispose()
+
+    foreach ($side in @(-1, 1)) {
+        $petal = [System.Drawing.Drawing2D.GraphicsPath]::new()
+        $petal.StartFigure()
+        $innerBaseX = $cx + ($side * $Width * 0.035)
+        $outerBaseX = $cx + ($side * $Width * 0.175)
+        $outerTipX = $cx + ($side * $Width * 0.125)
+        $innerTipX = $cx + ($side * $Width * 0.065)
+        $petal.AddBezier($innerBaseX, $baseY,
+            ($cx + ($side * $Width * 0.105)), ($Y + ($Height * 0.605)),
+            $outerBaseX, ($Y + ($Height * 0.525)),
+            $outerTipX, ($Y + ($Height * 0.455)))
+        $petal.AddBezier($outerTipX, ($Y + ($Height * 0.455)),
+            ($cx + ($side * $Width * 0.085)), ($Y + ($Height * 0.465)),
+            ($cx + ($side * $Width * 0.045)), ($Y + ($Height * 0.515)),
+            $innerTipX, ($Y + ($Height * 0.555)))
+        $petal.AddBezier($innerTipX, ($Y + ($Height * 0.555)),
+            ($cx + ($side * $Width * 0.050)), ($Y + ($Height * 0.585)),
+            ($cx + ($side * $Width * 0.050)), ($Y + ($Height * 0.605)),
+            $innerBaseX, $baseY)
+        $petal.CloseFigure()
+        $Graphics.FillPath($whiteBrush, $petal)
+        $petal.Dispose()
+    }
+    $whiteBrush.Dispose()
+
+    # One arched bridge line and four water lines that grow thicker downward.
+    $bridgePen = [System.Drawing.Pen]::new([System.Drawing.Color]::White, ($Height * 0.016))
+    $bridgePen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
+    $bridgePen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
+    $bridge = [System.Drawing.Drawing2D.GraphicsPath]::new()
+    $bridge.AddBezier(($X + ($Width * 0.315)), ($Y + ($Height * 0.650)),
+        ($X + ($Width * 0.405)), ($Y + ($Height * 0.625)),
+        ($X + ($Width * 0.595)), ($Y + ($Height * 0.625)),
+        ($X + ($Width * 0.685)), ($Y + ($Height * 0.650)))
+    $Graphics.DrawPath($bridgePen, $bridge)
+    $bridge.Dispose(); $bridgePen.Dispose()
+
+    for ($i = 0; $i -lt 4; $i++) {
+        $span = $Width * (0.35 + (0.025 * $i))
+        $waveY = $Y + ($Height * (0.690 + (0.043 * $i)))
+        $wavePen = [System.Drawing.Pen]::new([System.Drawing.Color]::White, ($Height * (0.006 + (0.002 * $i))))
+        $wavePen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
+        $wavePen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
+        $wave = [System.Drawing.Drawing2D.GraphicsPath]::new()
+        $wave.AddBezier(($cx - ($span / 2)), $waveY,
+            ($cx - ($span / 6)), ($waveY - ($Height * 0.012)),
+            ($cx + ($span / 6)), ($waveY + ($Height * 0.012)),
+            ($cx + ($span / 2)), $waveY)
+        $Graphics.DrawPath($wavePen, $wave)
+        $wave.Dispose(); $wavePen.Dispose()
+    }
+}
+
+function Draw-MalaysiaFlag {
+    param([System.Drawing.Graphics]$Graphics, [single]$X, [single]$Y, [single]$Width, [single]$Height)
+
+    $stripeHeight = $Height / 14
+    for ($i = 0; $i -lt 14; $i++) {
+        $stripeColor = if (($i % 2) -eq 0) { '#CC0000' } else { '#FFFFFF' }
+        Fill-Rectangle $Graphics $stripeColor $X ($Y + ($i * $stripeHeight)) $Width $stripeHeight
+    }
+
+    # The canton spans 14 of 28 width units by 8 of 14 height units.
+    $cantonHeight = $Height * (8.0 / 14.0)
+    Fill-Rectangle $Graphics '#010066' $X $Y ($Width / 2) $cantonHeight
+
+    $centerY = $Y + ($Height * (4.0 / 14.0))
+    $moonX = $X + ($Width * 0.205)
+    $moonRadius = $Height * 0.158
+    $moonInnerRadius = $Height * 0.133
+    Fill-Ellipse $Graphics '#FFCC00' ($moonX - $moonRadius) ($centerY - $moonRadius) (2 * $moonRadius) (2 * $moonRadius)
+    Fill-Ellipse $Graphics '#010066' ($moonX + ($Height * 0.052) - $moonInnerRadius) ($centerY - $moonInnerRadius) (2 * $moonInnerRadius) (2 * $moonInnerRadius)
+    Draw-FlagStar $Graphics ($X + ($Width * 0.337)) $centerY ($Height * 0.132) 0 '#FFCC00' 14
 }
 
 function Draw-Sun {
@@ -387,6 +500,9 @@ function Draw-FlagPattern {
             Fill-Rectangle $Graphics '#DE2910' $X $Y $Width $Height
             Draw-HongKongFlower $Graphics $X $Y $Width $Height
         }
+        'Macau' {
+            Draw-MacaoFlag $Graphics $X $Y $Width $Height
+        }
         'Taiwan' {
             Fill-Rectangle $Graphics '#FE0000' $X $Y $Width $Height
             Fill-Rectangle $Graphics '#000095' $X $Y ($Width * 0.50) ($Height * 0.50)
@@ -529,6 +645,9 @@ function Draw-FlagPattern {
             Fill-Rectangle $Graphics '#138808' $X ($Y + (2 * $Height / 3)) $Width ($Height / 3)
             Draw-AshokaChakra $Graphics $midX $midY ($Height / 6)
         }
+        'Malaysia' {
+            Draw-MalaysiaFlag $Graphics $X $Y $Width $Height
+        }
         'Thailand' {
             $unit = $Height / 6
             Fill-Rectangle $Graphics '#A51931' $X $Y $Width $unit
@@ -608,6 +727,7 @@ New-Item -ItemType Directory -Path $colorDir, $monoDir -Force | Out-Null
 
 $regions = [ordered]@{
     Hong_Kong = 1.5
+    Macau = 1.5
     Taiwan = 1.5
     Japan = 1.5
     Singapore = 2.0
@@ -625,6 +745,7 @@ $regions = [ordered]@{
     Spain = 1.5
     Turkey = 1.5
     India = 1.5
+    Malaysia = 2.0
     Thailand = 1.5
     Indonesia = 1.5
     Vietnam = 1.5

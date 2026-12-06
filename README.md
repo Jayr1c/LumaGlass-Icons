@@ -30,6 +30,7 @@ https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/China.png
 | --- | --- | --- |
 | 中国 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/China.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/China.png) |
 | 香港 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Hong_Kong.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Hong_Kong.png) |
+| 澳门 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Macau.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Macau.png) |
 | 台湾 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Taiwan.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Taiwan.png) |
 | 日本 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Japan.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Japan.png) |
 | 新加坡 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Singapore.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Singapore.png) |
@@ -47,6 +48,7 @@ https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/China.png
 | 西班牙 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Spain.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Spain.png) |
 | 土耳其 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Turkey.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Turkey.png) |
 | 印度 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/India.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/India.png) |
+| 马来西亚 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Malaysia.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Malaysia.png) |
 | 泰国 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Thailand.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Thailand.png) |
 | 印度尼西亚 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Indonesia.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Indonesia.png) |
 | 越南 | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/Color/Vietnam.png) | [PNG 直链](https://raw.githubusercontent.com/Jayr1c/LumaGlass/main/icons/BlackWhite/Vietnam.png) |

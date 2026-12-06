@@ -5,12 +5,16 @@ param(
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
-$names = @('China','Hong_Kong','Taiwan','Japan','Singapore','South_Korea','United_States','United_Kingdom','Germany','France','Netherlands','Canada','Australia','Russia','Switzerland','Italy','Spain','Turkey','India','Thailand','Indonesia','Vietnam','Brazil')
+$names = @('China','Hong_Kong','Macau','Taiwan','Japan','Singapore','South_Korea','United_States','United_Kingdom','Germany','France','Netherlands','Canada','Australia','Russia','Switzerland','Italy','Spain','Turkey','India','Malaysia','Thailand','Indonesia','Vietnam','Brazil')
 $previewDir = Join-Path $ProjectRoot 'previews'
 New-Item -ItemType Directory -Path $previewDir -Force | Out-Null
+$columns = 4
+$cellHeight = 270
+$rowCount = [Math]::Ceiling($names.Count / $columns)
+$sheetHeight = $rowCount * $cellHeight
 
 foreach ($variant in @('Color', 'BlackWhite')) {
-    $sheet = [System.Drawing.Bitmap]::new(1024, 1620)
+    $sheet = [System.Drawing.Bitmap]::new(1024, $sheetHeight)
     $graphics = [System.Drawing.Graphics]::FromImage($sheet)
     $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
     $graphics.Clear([System.Drawing.Color]::FromArgb(245, 246, 248))
@@ -18,8 +22,8 @@ foreach ($variant in @('Color', 'BlackWhite')) {
     $labelBrush = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(50, 55, 63))
 
     for ($i = 0; $i -lt $names.Count; $i++) {
-        $column = $i % 4
-        $row = [int][Math]::Floor($i / 4)
+        $column = $i % $columns
+        $row = [int][Math]::Floor($i / $columns)
         $cellX = $column * 256
         $cellY = $row * 270
         $imagePath = Join-Path $ProjectRoot (Join-Path 'icons' (Join-Path $variant ($names[$i] + '.png')))
