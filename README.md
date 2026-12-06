@@ -1,6 +1,6 @@
 # LumaGlass
 
-为 X 头像制作清晰、成套的 PNG 图标。
+为 Quantumult X 制作清晰、成套的 PNG 图标。
 
 ## 当前图标
 
