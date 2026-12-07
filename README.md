@@ -16,6 +16,25 @@
 
 `raw.githubusercontent.com` 是 GitHub 提供仓库原始文件内容的域名。打开直链会直接返回 PNG 图片，适合放进 Markdown、网页或支持远程图片地址的配置中。
 
+所有尺寸图标的总目录（包含 144×144 实用图和 1024×1024 高清图，以及彩色、黑白版本）：[浏览全部 PNG 图标](https://github.com/Jayr1c/LumaGlass-Icons/tree/main/icons)。进入相应尺寸和 `Color` 或 `BlackWhite` 文件夹即可查看图片并复制链接。
+
+引用 144×144 图片时，使用下面的原始图片地址格式，把 `China` 换成目录中的文件名：
+
+- 彩色：`https://raw.githubusercontent.com/Jayr1c/LumaGlass-Icons/main/icons/144/Color/China.png`
+- 黑白：`https://raw.githubusercontent.com/Jayr1c/LumaGlass-Icons/main/icons/144/BlackWhite/China.png`
+
+Markdown 示例：
+
+```markdown
+![中国国旗](https://raw.githubusercontent.com/Jayr1c/LumaGlass-Icons/main/icons/144/Color/China.png)
+```
+
+如果平台支持 HTML 图片，也可以指定显示尺寸：
+
+```html
+<img src="https://raw.githubusercontent.com/Jayr1c/LumaGlass-Icons/main/icons/144/Color/China.png" width="144" height="144" alt="中国国旗">
+```
+
 示例：中国国旗彩色版：
 
 https://raw.githubusercontent.com/Jayr1c/LumaGlass-Icons/main/icons/Color/China.png
