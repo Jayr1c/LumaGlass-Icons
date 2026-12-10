@@ -110,7 +110,7 @@ function Write-FlagIcon {
     $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
     $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
     $graphics.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
-    $graphics.Clear([System.Drawing.Color]::White)
+    $graphics.Clear([System.Drawing.Color]::Transparent)
 
     if ($Variant -eq 'Color') {
         $topColor = [System.Drawing.Color]::FromArgb(255, 237, 59, 42)

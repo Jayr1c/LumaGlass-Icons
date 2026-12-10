@@ -704,7 +704,7 @@ function Write-RegionIcon {
     $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
     $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
     $graphics.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
-    $graphics.Clear([System.Drawing.Color]::White)
+    $graphics.Clear([System.Drawing.Color]::Transparent)
     $graphics.SetClip($flagPath)
     Draw-FlagPattern $graphics $Name $x $y $width $height
     Add-GlassSheen $graphics $x $y $width $height $corner $flagPath
@@ -730,26 +730,26 @@ $regions = [ordered]@{
     Macau = 1.5
     Taiwan = 1.5
     Japan = 1.5
-    Singapore = 2.0
+    Singapore = 1.5
     South_Korea = 1.5
-    United_States = 1.9
-    United_Kingdom = 2.0
-    Germany = 1.667
+    United_States = 1.5
+    United_Kingdom = 1.5
+    Germany = 1.5
     France = 1.5
     Netherlands = 1.5
-    Canada = 2.0
-    Australia = 2.0
+    Canada = 1.5
+    Australia = 1.5
     Russia = 1.5
     Switzerland = 1.0
     Italy = 1.5
     Spain = 1.5
     Turkey = 1.5
     India = 1.5
-    Malaysia = 2.0
+    Malaysia = 1.5
     Thailand = 1.5
     Indonesia = 1.5
     Vietnam = 1.5
-    Brazil = 1.428571
+    Brazil = 1.5
 }
 
 foreach ($entry in $regions.GetEnumerator()) {

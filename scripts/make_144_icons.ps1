@@ -16,7 +16,7 @@ foreach ($variant in @('Color', 'BlackWhite')) {
         $target = [System.Drawing.Bitmap]::new($size, $size, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
         $graphics = [System.Drawing.Graphics]::FromImage($target)
         try {
-            $graphics.Clear([System.Drawing.Color]::White)
+            $graphics.Clear([System.Drawing.Color]::Transparent)
             $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
             $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
             $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality

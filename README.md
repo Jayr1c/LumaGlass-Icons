@@ -75,7 +75,7 @@ https://raw.githubusercontent.com/Jayr1c/LumaGlass-Icons/main/icons/Color/China.
 
 ## 图标说明
 
-旗面保持相应国旗比例。中国国旗五星的位置、朝向和尺寸按[国旗制法说明](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html)校准。
+除瑞士国旗使用正方形外，所有旗面统一采用 3:2 比例；PNG 画布在旗面之外保持透明。中国国旗五星的位置、朝向和尺寸按[国旗制法说明](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html)校准。
 
 彩色版保留旗帜的鲜明颜色，并加左上方柔和白光和细窄边缘高光；黑白版使用同一图案的灰度处理。整体保持轮廓清晰，缩小后仍易辨认。
 
